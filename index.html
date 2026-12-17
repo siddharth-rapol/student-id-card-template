@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student ID Card Template (Sample)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef1f5;--panel:#fff;--text:#1b2430;--muted:#5b6675;--line:#cfd6e0;--card:#e3eefb;--navy:#16365c;--accent:#0b5fd1;--green:#1d6b4f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--panel:#1b2129;--text:#e8edf3;--muted:#9aa6b5;--line:#2e3844;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161c;--panel:#1b2129;--text:#e8edf3;--muted:#9aa6b5;--line:#2e3844;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.4;padding:16px}
+main{max-width:420px;margin:0 auto}
+h1{font-size:18px;margin:4px 0 4px}.hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+#card{width:100%;max-width:340px;margin:0 auto 18px;background:var(--card);color:#14202e;border:1px solid #9db3cf;border-radius:10px;overflow:hidden;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.head{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:6px;padding:14px 7px 8px}
+.logo{flex:0 0 52px;width:52px;height:52px;border-radius:50%;border:2px dashed #7f97b6;background:#f5f9ff;color:#5d7595;display:flex;align-items:center;justify-content:center;font-size:10px;text-align:center;cursor:pointer;overflow:hidden;padding:0}
+.logo img{width:100%;height:100%;object-fit:cover}
+.org{flex:1;text-align:center;min-width:0}
+.org .dept,.org .govt{font-size:11px;font-weight:800;color:#27206f;line-height:1.15}
+.org .dept{font-size:9.5px;white-space:nowrap}
+.org .govt{margin-bottom:1px}
+.org .name{font-size:13px;font-weight:900;color:var(--green);line-height:1.05;margin:5px 4px 2px;text-transform:uppercase;white-space:nowrap}
+.org .addr{font-size:10px;font-weight:700;color:#29242a}
+.bar{background:var(--navy);color:#fff;text-align:center;font-weight:800;font-size:15px;padding:5px;margin-top:6px}
+.photo{width:155px;height:168px;margin:8px auto 4px;border:2px solid #1b2430;background:#fff;display:flex;align-items:center;justify-content:center;color:#6b7a8c;font-size:12px;text-align:center;cursor:pointer;overflow:hidden;padding:0}
+.photo img{width:100%;height:100%;object-fit:cover}
+.sname{text-align:center;color:#27206f;font-size:21px;font-weight:900;margin:6px 8px 8px}
+.rows{padding:0 32px 4px;font-size:14px}.row{display:flex;gap:6px;margin:2px 0}.row b:first-child{flex:0 0 40%;font-size:14px;white-space:nowrap}.row b:last-child{flex:1;word-break:break-word}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;padding:4px 14px 6px;min-height:58px}
+.sigbox{width:100%;height:38px;border:0!important;font-size:10px;color:#6b7a8c}
+.sample-mark{position:absolute;z-index:2;left:50%;top:58%;transform:translate(-50%,-50%) rotate(-24deg);padding:3px 8px;border:1px solid rgba(122,31,31,.45);color:rgba(122,31,31,.45);font-size:15px;font-weight:900;letter-spacing:.5px;white-space:nowrap;pointer-events:none}
+.sample{font-size:10px;color:#7a1f1f;border:1px solid #b24a4a;border-radius:4px;padding:2px 6px;align-self:flex-end;background:#fff3f3}
+.sig{width:110px;text-align:center}.sigbox{height:38px;border-bottom:1px solid #54667d;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;font-size:10px;color:#6b7a8c;overflow:hidden;padding:0;background:none;width:100}.sigbox img{max-width:100%;max-height:100%}.sig .title{font-size:12px;font-weight:700;margin-top:2px}
+.stripe{height:14px;background:linear-gradient(100deg,var(--navy) 0 45%,#6fa3e0 45% 55%,var(--navy) 55%)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}.panel h2{font-size:14px;margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px}
+input[type=text]{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+input[type=text]:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{font:inherit;font-size:14px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;text-align:center}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btns{display:flex;gap:8px}.btns .btn{flex:1}input[type=file]{display:none}
+@media print{body{background:#fff;padding:0}.panel,h1,.hint,.btns{display:none}#card{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Student ID card template</h1>
+<p class="hint">Editable sample mockup only — not valid for identification. Tap the card's photo or logo to upload, or edit the fields below.</p>
+<div id="card">
+<div class="sample-mark" aria-hidden="true">SAMPLE • NOT VALID</div>
+<div class="head">
+<button class="logo" type="button" data-up="logoL" aria-label="Upload left logo"><span>Logo</span></button>
+<div class="org">
+<div class="govt" id="o_govt">Government Of Telangana</div>
+<div class="dept" id="o_dept">Department Of Technical Education</div>
+</div>
+<button class="logo" type="button" data-up="logoR" aria-label="Upload right logo"><span>Logo</span></button>
+</div>
+<div class="org">
+<div class="name" id="o_name">Government Institute of Electronics</div>
+<div class="addr" id="o_addr">East Marredpally, Secunderabad, Telangana, 500026</div>
+</div>
+<div class="bar">STUDENT ID CARD</div>
+<button class="photo" type="button" data-up="photo" aria-label="Upload student photo"><span>Tap to add<br>student photo</span></button>
+<div class="sname" id="o_sname">Student Name</div>
+<div class="rows">
+<div class="row"><b>Pin No</b><b id="o_pin">: 00000-CPS-000</b></div>
+<div class="row"><b>D.O.B</b><b id="o_dob">: DD-MM-YYYY</b></div>
+<div class="row"><b>Blood Group</b><b id="o_bg">: Select group</b></div>
+<div class="row"><b>Parent Name</b><b id="o_parent">: Parent Name</b></div>
+<div class="row"><b>Parent Number</b><b id="o_parentphone">: 0000000000</b></div>
+</div>
+<div class="foot">
+<span></span>
+<div class="sig"><button class="sigbox" type="button" data-up="sig" aria-label="Upload signature"><span>Signature area</span></button><div class="title" id="o_title">Principal</div></div>
+</div>
+<div class="stripe"></div>
+</div>
+<div class="panel">
+<h2>Student details</h2>
+<label for="f_sname">Name</label><input type="text" id="f_sname" data-t="o_sname" value="Student Name">
+<label for="f_pin">Pin / ID number</label><input type="text" id="f_pin" data-t="o_pin" data-p=": " value="00000-CPS-000">
+<label for="f_dob">Date of birth</label><input type="text" id="f_dob" data-t="o_dob" data-p=": " value="DD-MM-YYYY">
+<label for="f_bg">Blood group</label><input type="text" id="f_bg" data-t="o_bg" data-p=": " value="Select group">
+<label for="f_parent">Parent name</label><input type="text" id="f_parent" data-t="o_parent" data-p=": " value="Parent Name">
+<label for="f_parentphone">Parent number</label><input type="text" id="f_parentphone" data-t="o_parentphone" data-p=": " value="0000000000">
+</div>
+<div class="panel">
+<h2>Institute details</h2>
+<label for="f_govt">Government line</label><input type="text" id="f_govt" data-t="o_govt" value="Government Of Telangana">
+<label for="f_dept">Department line</label><input type="text" id="f_dept" data-t="o_dept" value="Department Of Technical Education">
+<label for="f_name">Institute name</label><input type="text" id="f_name" data-t="o_name" value="Government Institute of Electronics">
+<label for="f_addr">Institute address</label><input type="text" id="f_addr" data-t="o_addr" value="East Marredpally, Secunderabad, Telangana, 500026">
+<label for="f_title">Signatory title</label><input type="text" id="f_title" data-t="o_title" value="Principal">
+</div>
+<div class="panel"><h2>Images</h2><div class="uploads">
+<button class="btn" type="button" data-up="photo">Student photo</button>
+<button class="btn" type="button" data-up="sig">Signature</button>
+<button class="btn" type="button" data-up="logoL">Left logo</button>
+<button class="btn" type="button" data-up="logoR">Right logo</button>
+</div><input type="file" id="file" accept="image/*"></div>
+<div class="btns"><button class="btn" type="button" id="reset">Reset all fields</button></div>
+</main>
+<script>
+(function(){
+var fileInput=document.getElementById('file'),target=null;
+var slots={photo:document.querySelector('.photo'),sig:document.querySelector('.sigbox'),logoL:document.querySelectorAll('.logo')[0],logoR:document.querySelectorAll('.logo')[1]};
+var defaults={};Object.keys(slots).forEach(function(k){defaults[k]=slots[k].innerHTML});
+document.querySelectorAll('[data-up]').forEach(function(el){el.addEventListener('click',function(){target=el.getAttribute('data-up');fileInput.value='';fileInput.click()})});
+fileInput.addEventListener('change',function(){var f=fileInput.files&&fileInput.files[0];if(!f||!target||!slots[target])return;var r=new FileReader(),t=target;r.onload=function(){slots[t].innerHTML='';var img=document.createElement('img');img.alt='';img.src=r.result;slots[t].appendChild(img)};r.readAsDataURL(f)});
+document.querySelectorAll('input[type=text]').forEach(function(inp){var out=document.getElementById(inp.getAttribute('data-t')),p=inp.getAttribute('data-p')||'';inp.addEventListener('input',function(){out.textContent=p+inp.value})});
+document.getElementById('reset').addEventListener('click',function(){document.querySelectorAll('input[type=text]').forEach(function(inp){inp.value=inp.defaultValue;inp.dispatchEvent(new Event('input'))});Object.keys(slots).forEach(function(k){slots[k].innerHTML=defaults[k]})});
+})();
+</script>
+</body>
+</html>
