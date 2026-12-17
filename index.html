@@ -39,7 +39,7 @@ h1{font-size:18px;margin:4px 0 4px}.hint{color:var(--muted);font-size:13px;margi
 label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px}
 input[type=text]{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
 input[type=text]:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.uploads{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{font:inherit;font-size:14px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;text-align:center}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btns{display:flex;gap:8px}.btns .btn{flex:1}input[type=file]{display:none}
+.uploads{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{font:inherit;font-size:14px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;text-align:center}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btns{display:flex;gap:8px}.btns .btn{flex:1}#download-status{margin:8px 0 0;min-height:1em}input[type=file]{display:none}
 @media print{body{background:#fff;padding:0}.panel,h1,.hint,.btns{display:none}#card{box-shadow:none;margin:0}}
 </style>
 </head>
@@ -99,7 +99,11 @@ input[type=text]:focus,button:focus-visible{outline:2px solid var(--accent);outl
 <button class="btn" type="button" data-up="logoL">Left logo</button>
 <button class="btn" type="button" data-up="logoR">Right logo</button>
 </div><input type="file" id="file" accept="image/*"></div>
-<div class="btns"><button class="btn" type="button" id="reset">Reset all fields</button></div>
+<div class="btns">
+<button class="btn" type="button" id="reset">Reset all fields</button>
+<button class="btn primary" type="button" id="download">Download PNG</button>
+</div>
+<p class="hint" id="download-status" role="status" aria-live="polite"></p>
 </main>
 <script>
 (function(){
@@ -110,6 +114,43 @@ document.querySelectorAll('[data-up]').forEach(function(el){el.addEventListener(
 fileInput.addEventListener('change',function(){var f=fileInput.files&&fileInput.files[0];if(!f||!target||!slots[target])return;var r=new FileReader(),t=target;r.onload=function(){slots[t].innerHTML='';var img=document.createElement('img');img.alt='';img.src=r.result;slots[t].appendChild(img)};r.readAsDataURL(f)});
 document.querySelectorAll('input[type=text]').forEach(function(inp){var out=document.getElementById(inp.getAttribute('data-t')),p=inp.getAttribute('data-p')||'';inp.addEventListener('input',function(){out.textContent=p+inp.value})});
 document.getElementById('reset').addEventListener('click',function(){document.querySelectorAll('input[type=text]').forEach(function(inp){inp.value=inp.defaultValue;inp.dispatchEvent(new Event('input'))});Object.keys(slots).forEach(function(k){slots[k].innerHTML=defaults[k]})});
+document.getElementById('download').addEventListener('click',function(){
+  var card=document.getElementById('card'),status=document.getElementById('download-status');
+  var bounds=card.getBoundingClientRect(),width=Math.ceil(bounds.width),height=Math.ceil(bounds.height);
+  var scale=Math.min(window.devicePixelRatio||1,3),clone=card.cloneNode(true);
+  function copyStyles(source,target){
+    var styles=getComputedStyle(source);
+    for(var i=0;i<styles.length;i++){
+      var property=styles[i];
+      target.style.setProperty(property,styles.getPropertyValue(property),styles.getPropertyPriority(property));
+    }
+    for(var j=0;j<source.children.length;j++)copyStyles(source.children[j],target.children[j]);
+  }
+  copyStyles(card,clone);
+  clone.style.setProperty('width',width+'px');
+  clone.style.setProperty('height',height+'px');
+  clone.style.setProperty('max-width','none');
+  clone.style.setProperty('margin','0');
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(width*scale)+'" height="'+Math.round(height*scale)+'" viewBox="0 0 '+width+' '+height+'"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">'+clone.outerHTML+'</div></foreignObject></svg>';
+  var svgUrl=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'})),image=new Image();
+  image.onerror=function(){URL.revokeObjectURL(svgUrl);status.textContent='Could not render the card as a PNG in this browser.'};
+  image.onload=function(){
+    var canvas=document.createElement('canvas');
+    canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+    var context=canvas.getContext('2d');
+    if(!context){URL.revokeObjectURL(svgUrl);status.textContent='Could not create a PNG canvas in this browser.';return}
+    context.scale(scale,scale);context.drawImage(image,0,0,width,height);
+    canvas.toBlob(function(png){
+      URL.revokeObjectURL(svgUrl);
+      if(!png){status.textContent='Could not create the PNG file.';return}
+      var pngUrl=URL.createObjectURL(png),link=document.createElement('a');
+      link.href=pngUrl;link.download='student-id-card.png';link.click();
+      setTimeout(function(){URL.revokeObjectURL(pngUrl)},1000);
+      status.textContent='Downloaded student-id-card.png';
+    },'image/png');
+  };
+  image.src=svgUrl;
+});
 })();
 </script>
 </body>
